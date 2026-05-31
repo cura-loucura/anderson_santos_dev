@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — Transloaded Pro</title>
-    <meta name="description" content="Get help with Transloaded Pro, the LLM-powered translation app for Mac.">
-    <link rel="icon" type="image/png" href="../assets/icon_mac.png">
+    <title>Support — AnonymFish</title>
+    <meta name="description" content="Get help with AnonymFish, the on-device document anonymizer for iPhone, iPad, and Mac.">
+    <link rel="icon" type="image/png" href="../assets/icon.png">
     <style>
         :root {
-            --purple: #7040C0;
-            --purple-light: #9060E0;
-            --purple-dark: #4A2A8A;
-            --lavender: #F3EEFF;
-            --warm-white: #FDFBFF;
-            --text: #1E1030;
-            --text-muted: #6A5580;
-            --text-light: #A090B8;
+            --indigo: #6B4FD8;
+            --indigo-light: #8A72EC;
+            --lavender: #EEEBFB;
+            --warm-white: #FCFBFF;
+            --text: #1C1630;
+            --text-muted: #5E5578;
+            --text-light: #9D93B5;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -49,7 +48,7 @@
             margin-bottom: 2.5rem;
         }
 
-        .back-link:hover { color: var(--purple); }
+        .back-link:hover { color: var(--indigo); }
 
         .header h1 {
             font-size: clamp(1.8rem, 4vw, 2.4rem);
@@ -100,7 +99,7 @@
             align-items: flex-start;
             gap: 0.75rem;
             background: var(--lavender);
-            border: 1px solid rgba(112, 64, 192, 0.1);
+            border: 1px solid rgba(107, 79, 216, 0.1);
             border-radius: 10px;
             padding: 0.85rem 1rem;
         }
@@ -180,12 +179,12 @@
         input:focus,
         select:focus,
         textarea:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 0 3px rgba(112, 64, 192, 0.1);
+            border-color: var(--indigo);
+            box-shadow: 0 0 0 3px rgba(107, 79, 216, 0.1);
         }
 
         select {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A090B8' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239D93B5' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 0.85rem center;
             padding-right: 2.2rem;
@@ -200,7 +199,7 @@
 
         .submit-btn {
             margin-top: 0.5rem;
-            background: var(--purple);
+            background: var(--indigo);
             color: white;
             font-family: inherit;
             font-size: 0.95rem;
@@ -210,11 +209,11 @@
             border-radius: 10px;
             cursor: pointer;
             transition: background 0.2s, transform 0.15s;
-            box-shadow: 0 2px 10px rgba(112, 64, 192, 0.22);
+            box-shadow: 0 2px 10px rgba(107, 79, 216, 0.22);
         }
 
         .submit-btn:hover {
-            background: var(--purple-light);
+            background: var(--indigo-light);
             transform: translateY(-1px);
         }
 
@@ -261,7 +260,7 @@
             text-decoration: none;
         }
 
-        footer a:hover { color: var(--purple); }
+        footer a:hover { color: var(--indigo); }
 
         /* --- Responsive --- */
         @media (max-width: 520px) {
@@ -274,11 +273,11 @@
 <body>
 
     <div class="header">
-        <a href="/app/TransloadedPro" class="back-link">
-            &larr; Transloaded Pro
+        <a href="/app/AnonymFish" class="back-link">
+            &larr; AnonymFish
         </a>
         <h1>Support</h1>
-        <p>Need help with Transloaded Pro? Check the tips below first — most issues are solved in seconds.</p>
+        <p>Need help with AnonymFish? Check the tips below first — most questions are answered in seconds.</p>
     </div>
 
     <main>
@@ -288,20 +287,20 @@
             <p class="tips-label">Before you write</p>
             <div class="tip-list">
                 <div class="tip">
-                    <span class="tip-icon">🤖</span>
-                    <p><strong>LLM not connecting?</strong> Make sure your local server (LM Studio, Ollama) is running, or check that your API key is correct for cloud providers.</p>
+                    <span class="tip-icon">👤</span>
+                    <p><strong>Names not detected?</strong> Name and place detection needs Apple Intelligence (iOS 26 / macOS 26). On earlier systems, structured PII is still redacted — add names yourself under <strong>Custom</strong> in the review sheet.</p>
                 </div>
                 <div class="tip">
-                    <span class="tip-icon">⬇️</span>
-                    <p><strong>Language packs not installed?</strong> Go to System Settings &rarr; General &rarr; Language &amp; Region &rarr; Translation Languages and download the languages you need.</p>
-                </div>
-                <div class="tip">
-                    <span class="tip-icon">🖥️</span>
-                    <p><strong>App won't open?</strong> Transloaded Pro requires macOS 15 Sequoia or later. Check your macOS version in  &rarr; About This Mac.</p>
+                    <span class="tip-icon">➕</span>
+                    <p><strong>Missed something?</strong> In the review sheet you can deselect false hits and add your own words or phrases to redact before exporting.</p>
                 </div>
                 <div class="tip">
                     <span class="tip-icon">📄</span>
-                    <p><strong>PDF not translating?</strong> Scanned PDFs need OCR first. Make sure your file isn't password-protected and try dropping it again.</p>
+                    <p><strong>Scan or photo not reading?</strong> OCR runs automatically per page. Make sure the file isn't password-protected and that the text is legible, then import it again.</p>
+                </div>
+                <div class="tip">
+                    <span class="tip-icon">📱</span>
+                    <p><strong>App won't open?</strong> AnonymFish requires iOS / iPadOS 18 or later, or macOS 15 or later. Check your version in Settings / System Settings.</p>
                 </div>
             </div>
         </div>
@@ -316,7 +315,7 @@
                 action="https://formspree.io/f/mdalryjz"
                 method="POST"
             >
-                <input type="hidden" name="_subject" value="Transloaded Pro — Support">
+                <input type="hidden" name="_subject" value="AnonymFish — Support">
                 <div class="form-grid">
                     <div class="field">
                         <label for="name">Name</label>
@@ -347,7 +346,7 @@
                         <select id="topic" name="topic" required>
                             <option value="" disabled selected>Select a topic…</option>
                             <option value="Bug report">Bug report</option>
-                            <option value="LLM setup help">LLM setup help</option>
+                            <option value="Detection issue">Detection issue</option>
                             <option value="Feature request">Feature request</option>
                             <option value="General question">General question</option>
                         </select>
@@ -380,8 +379,8 @@
     </main>
 
     <footer>
-        <a href="/app/TransloadedPro">&larr; Transloaded Pro</a> &middot;
-        <a href="/app/TransloadedPro/privacy/">Privacy Policy</a> &middot;
+        <a href="/app/AnonymFish">&larr; AnonymFish</a> &middot;
+        <a href="/app/AnonymFish/privacy/">Privacy Policy</a> &middot;
         Made by <a href="/">Anderson Santos</a>
     </footer>
 

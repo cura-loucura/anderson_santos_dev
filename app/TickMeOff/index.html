@@ -3,9 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project management for curious generalist personalities like yourself.</title>
-    <meta name="description" content="A native GTD-inspired task manager for macOS, iOS, and iPadOS. Your data lives as plain markdown files in a folder you own, synced via iCloud Drive.">
+    <title>TickMeOff — Planning for creatives who prefer flow over deadline guilt.</title>
+    <meta name="description" content="A native task manager for macOS, iOS, and iPadOS. Planning is an evolution, not a due date. Your data stays as plain Markdown in a folder you own. No account, no subscription.">
+    <link rel="canonical" href="https://anderson-santos.dev/app/TickMeOff/">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anderson Santos">
+    <meta property="og:title" content="TickMeOff — Planning for creatives who prefer flow over deadline guilt.">
+    <meta property="og:description" content="A native task manager for macOS, iOS, and iPadOS. Planning is an evolution, not a due date. Your data stays as plain Markdown in a folder you own. No account, no subscription.">
+    <meta property="og:url" content="https://anderson-santos.dev/app/TickMeOff/">
+    <meta property="og:image" content="https://anderson-santos.dev/app/TickMeOff/assets/icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TickMeOff — Planning for creatives who prefer flow over deadline guilt.">
+    <meta name="twitter:description" content="A native task manager for macOS, iOS, and iPadOS. Planning is an evolution, not a due date. No account, no subscription.">
+    <meta name="twitter:image" content="https://anderson-santos.dev/app/TickMeOff/assets/icon.png">
+
     <link rel="icon" type="image/png" href="assets/icon.png">
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TickMeOff",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "macOS, iOS, iPadOS",
+        "description": "TickMeOff is planning made for creatives who prefer to flow over deadline guilt. Planning is an evolution, not a due date. Your projects live as human-readable Markdown in a folder you control, synced via iCloud. No account, no subscription.",
+        "url": "https://anderson-santos.dev/app/TickMeOff/",
+        "downloadUrl": "https://apps.apple.com/app/tickmeoff/id6759876356",
+        "image": "https://anderson-santos.dev/app/TickMeOff/assets/icon.png",
+        "author": {
+            "@type": "Person",
+            "name": "Anderson Santos",
+            "url": "https://anderson-santos.dev/"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
     <style>
         :root {
             --green: #3DAA5C;
@@ -191,10 +230,32 @@
             text-align: center;
         }
 
+        .description-title {
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
         .description p {
             font-size: 1.05rem;
             line-height: 1.7;
             color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .description p:last-child { margin-bottom: 0; }
+
+        .description-closer {
+            font-weight: 600;
+            color: var(--green) !important;
+            margin-top: 0.4rem;
+        }
+
+        .description sup {
+            font-size: 0.65em;
+            color: var(--text-light);
         }
 
         /* --- Screenshots --- */
@@ -284,8 +345,31 @@
             text-align: center;
             font-size: 1.5rem;
             font-weight: 600;
-            margin-bottom: 2rem;
+            margin-bottom: 0.6rem;
             color: var(--text);
+        }
+
+        .features-intro {
+            text-align: center;
+            color: var(--text-muted);
+            margin: 0 auto 2.4rem;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .feature-group {
+            margin-bottom: 2.2rem;
+        }
+
+        .feature-group-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--green);
+            margin-bottom: 0.4rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--lime-soft);
         }
 
         .feature-table {
@@ -306,19 +390,16 @@
             vertical-align: top;
         }
 
-        .feature-table .ft-icon {
-            font-size: 1.4rem;
-            width: 2.4rem;
-            padding-right: 0;
-            white-space: nowrap;
-        }
-
         .feature-table .ft-title {
             font-size: 0.95rem;
             font-weight: 600;
             color: var(--text);
-            width: 11rem;
-            white-space: nowrap;
+            width: 13rem;
+        }
+
+        .feature-table .ft-title sup {
+            color: var(--text-light);
+            font-weight: 400;
         }
 
         .feature-table .ft-desc {
@@ -387,66 +468,6 @@
             color: var(--green);
             font-weight: 700;
             font-size: 1rem;
-        }
-
-        /* --- How it works --- */
-        .how-it-works {
-            max-width: 620px;
-            margin: 4rem auto 0;
-            padding: 0 2rem;
-        }
-
-        .how-it-works h2 {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            color: var(--text);
-        }
-
-        .steps {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            background: white;
-            border: 1px solid rgba(0,0,0,0.05);
-            border-radius: 14px;
-            padding: 1.2rem 1.4rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-        }
-
-        .step-num {
-            background: var(--lime-soft);
-            color: var(--green);
-            font-size: 0.85rem;
-            font-weight: 700;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-
-        .step h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.2rem;
-            color: var(--text);
-        }
-
-        .step p {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            line-height: 1.5;
         }
 
         /* --- Footnotes --- */
@@ -531,9 +552,20 @@
 
     <!-- Description -->
     <section class="description">
+        <h2 class="description-title">Welcome to the No-Deadline Zone</h2>
         <p>
-            Stop the flat-lining of traditional to-do lists and reclaim your focus. TickMeOff is a native app designed for those who find traditional productivity apps too rigid, high-pressure, and one-dimensional.
+            TickMeOff is planning made for creatives who prefer to flow over deadline guilt. Create your space based on your personal context and areas of interest, and start jotting down ideas whenever they arise.
         </p>
+        <p>
+            Planning here isn't a “due date” action — it's an evolution. You have the spark, the project evolves, and when you're ready, it can just start. No reshuffling a pile of scheduled tasks.
+        </p>
+        <p>
+            That website you want to check out later, or the photo you need for a project, can all be shared to the app and become projects or searchable references. Meeting notes and written ideas can be processed into projects or tasks using Apple Intelligence–powered features<sup>*</sup> like Plan mode and Refine Project actions.
+        </p>
+        <p>
+            Your projects and files shouldn't be locked in one place — it's your personal data. Everything lives as human-readable <strong>Markdown</strong> on disk, and Mirror Folder keeps those files in storage you trust, so you can create backups or let your AI agents build deeper integrations. All of this with no extra account or subscription, so you're always in control.
+        </p>
+        <p class="description-closer">And about those cool things you want to achieve? Tick them all off.</p>
     </section>
 
     <!-- Demo Video -->
@@ -584,89 +616,101 @@
         @media (max-width: 600px) { .gallery-scroll img { height: 300px; } }
     </style>
 
-    <!-- How it works -->
-    <section class="how-it-works">
-        <h2>How it works</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div>
-                    <h3>Pick a vault folder</h3>
-                    <p>On first launch, choose any folder — a local directory or one inside iCloud Drive for automatic sync.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div>
-                    <h3>Create Focus Groups</h3>
-                    <p>When lists get long, build a dedicated space—like "Work," "Personal," or specific mindsets—to filter out the noise and help you find your zone.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div>
-                    <h3>Capture and Evolve</h3>
-                    <p>Organize projects into Areas, and watch them evolve through Horizons—from a "Maybe Someday" spark to an active "Let’s do this!" goal.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <div>
-                    <h3>Your files, always</h3>
-                    <p>Everything is plain markdown on disk. Open the vault in any text editor, or even with AI—the choice is yours.</p>
-                </div>
-            </div>
+    <!-- Features -->
+    <section class="features">
+        <h2>Everything in TickMeOff</h2>
+        <p class="features-intro">
+            Creativity is about flow, not just checking boxes. TickMeOff replaces the pressure of the deadline with the clarity of context.
+        </p>
+
+        <div class="feature-group">
+            <h3 class="feature-group-title">Organize</h3>
+            <table class="feature-table">
+                <tbody>
+                    <tr>
+                        <td class="ft-title">Areas &amp; Focus Groups</td>
+                        <td class="ft-desc">Group projects by context so you see only what matters, when it matters.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Horizons</td>
+                        <td class="ft-desc">Projects evolve from a “Maybe Someday” spark to an active goal.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Stay in context</td>
+                        <td class="ft-desc">Your workspace only shows what's relevant now, based on your areas of interest and groups.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Roles &amp; Lenses</td>
+                        <td class="ft-desc">Define your workflow by creating flexible ways to visualize your projects.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="feature-group">
+            <h3 class="feature-group-title">Capture</h3>
+            <table class="feature-table">
+                <tbody>
+                    <tr>
+                        <td class="ft-title">Share-in (WebClip &amp; references)</td>
+                        <td class="ft-desc">Share links, photos, or notes; content lands in your projects as projects or searchable references.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="feature-group">
+            <h3 class="feature-group-title">Move forward</h3>
+            <table class="feature-table">
+                <tbody>
+                    <tr>
+                        <td class="ft-title">Apple Intelligence<sup>*</sup></td>
+                        <td class="ft-desc">Extract tasks from a brain-dump, suggest where an idea belongs, and surface what's worth tackling next — on-device.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Smart Suggestions</td>
+                        <td class="ft-desc">A hint when you're unsure where an idea goes or what's next — never a demand.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Integrated Pomodoro</td>
+                        <td class="ft-desc">A built-in timer keeps you in the zone without leaving your project.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Weekly Review &amp; GTD essentials</td>
+                        <td class="ft-desc">Tools to help you plan without forcing a rigid workflow.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="feature-group">
+            <h3 class="feature-group-title">Own your data</h3>
+            <table class="feature-table">
+                <tbody>
+                    <tr>
+                        <td class="ft-title">iCloud Sync</td>
+                        <td class="ft-desc">Everything in sync across iPhone, iPad, and Mac.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Mirror Folder</td>
+                        <td class="ft-desc">Your projects live as human-readable Markdown in a folder you control; edit them in TickMeOff, any text editor, or with AI.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Total privacy</td>
+                        <td class="ft-desc">No accounts, no tracking, no data lock-in.</td>
+                    </tr>
+                    <tr>
+                        <td class="ft-title">Free first</td>
+                        <td class="ft-desc">Full-featured for free, with optional “treats” to support independent development.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
-    <!-- Features -->
-    <section class="features">
-        <h2>Welcome to the No-Deadlines zone</h2>
-        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
-            Creativity is about flow, not just checking boxes. TickMeOff replaces the pressure of the "deadline" with the clarity of Context.
-        </p>
-        <table class="feature-table">
-            <tbody>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">🔄</td>
-                    <td class="ft-title">Evolve your projects</td>
-                    <td class="ft-desc">Projects evolve through Horizons—from a "Maybe Someday" spark to an active "Let’s do this!" goal. This natural progression keeps your workspace clean.</td>
-                </tr>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">🎯</td>
-                    <td class="ft-title">Break the clutter</td>
-                    <td class="ft-desc">Organize your space into Focus Groups and Areas, giving you the flexibility to see only what matters, when it matters.</td>
-                </tr>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">⏱</td>
-                    <td class="ft-title">Built for deep work</td>
-                    <td class="ft-desc">Integrated Pomodoro timer helps you stay in the zone without leaving your project.</td>
-                </tr>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">🔒</td>
-                    <td class="ft-title">Total Privacy</td>
-                    <td class="ft-desc">No accounts to create, no tracking, and no data lock-in. Your data is yours.</td>
-                </tr>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">☁️</td>
-                    <td class="ft-title">Cloud Sync</td>
-                    <td class="ft-desc">Use iCloud Drive, Dropbox, or any file-syncing service to keep your Vault in sync across iPhone, iPad, and Mac.</td>
-                </tr>
-                <tr>
-                    <td class="ft-icon" aria-hidden="true">📝</td>
-                    <td class="ft-title">Markdown Core</td>
-                    <td class="ft-desc">Your projects live as human-readable Markdown files. Edit your projects in TickMeOff, your favorite text editor, or even with AI.</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-
-
     <!-- Footnotes -->
     <section class="footnotes">
-        <p>¹ iCloud sync requires an iCloud account and depends on Apple's iCloud Drive service.</p>
-        <p>² Pomodoro notifications require notification permission on each device.</p>
+        <p>* Apple Intelligence features are available on supported devices.</p>
     </section>
 
     <!-- Footer -->

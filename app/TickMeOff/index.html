@@ -595,14 +595,27 @@
         <h2>See it in action</h2>
         <p class="subtitle">Beautifully native on Mac, iPhone, and iPad.</p>
 
-        <div class="screenshot-gallery">
+        <!-- Mac gallery (default) -->
+        <div class="screenshot-gallery" id="gallery-mac">
             <div class="gallery-hero">
-                <img src="assets/screenshots/mac-hero.png" alt="TickMeOff on macOS" loading="lazy">
+                <img src="assets/screenshots/mac-1.png" alt="TickMeOff on Mac — creative planning for the thinkers, the builders, and the many-minded" loading="lazy">
             </div>
             <div class="gallery-scroll">
-                <img src="assets/screenshots/mac-tasks.png" alt="TickMeOff on Mac">
-                <img src="assets/screenshots/ipad-main.png" alt="TickMeOff on iPad">
-                <img src="assets/screenshots/iphone-timer.png" alt="TickMeOff on iPhone">
+                <img src="assets/screenshots/mac-2.png" alt="TickMeOff on Mac — your ideas evolving from a sparkle to let's do it" loading="lazy">
+                <img src="assets/screenshots/mac-3.png" alt="TickMeOff on Mac — gain focus and context with a flow that adapts to you" loading="lazy">
+                <img src="assets/screenshots/mac-4.png" alt="TickMeOff on Mac — planning tools to help you see beyond deadlines" loading="lazy">
+                <img src="assets/screenshots/mac-5.png" alt="TickMeOff on Mac — private, with no extra accounts, on all your devices" loading="lazy">
+            </div>
+        </div>
+
+        <!-- iOS gallery (shown on iPhone/iPad) -->
+        <div class="screenshot-gallery" id="gallery-ios" hidden>
+            <div class="gallery-scroll gallery-scroll--ios">
+                <img src="assets/screenshots/ios-1.png" alt="TickMeOff on iPhone — creative planning for the thinkers, the builders, and the many-minded" loading="lazy">
+                <img src="assets/screenshots/ios-2.png" alt="TickMeOff on iPhone — your ideas evolving from a sparkle to let's do it" loading="lazy">
+                <img src="assets/screenshots/ios-3.png" alt="TickMeOff on iPhone — gain focus and context with a flow that adapts to you" loading="lazy">
+                <img src="assets/screenshots/ios-4.png" alt="TickMeOff on iPhone — planning tools to help you see beyond deadlines" loading="lazy">
+                <img src="assets/screenshots/ios-5.png" alt="TickMeOff on iPhone — private, with no extra accounts, on all your devices" loading="lazy">
             </div>
         </div>
     </section>
@@ -613,8 +626,23 @@
         .gallery-hero img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
         .gallery-scroll { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
         .gallery-scroll img { height: 400px; border-radius: 16px; scroll-snap-align: start; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
-        @media (max-width: 600px) { .gallery-scroll img { height: 300px; } }
+        .gallery-scroll--ios { justify-content: flex-start; }
+        @media (max-width: 600px) { .gallery-scroll img { height: 360px; } }
     </style>
+
+    <script>
+        // Show iOS screenshots to iPhone/iPad visitors; Mac is the default.
+        (function () {
+            var ua = navigator.userAgent || "";
+            var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+                // iPadOS 13+ reports as Mac, so detect touch-capable "Mac"
+                (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+            if (isIOS) {
+                document.getElementById("gallery-mac").hidden = true;
+                document.getElementById("gallery-ios").hidden = false;
+            }
+        })();
+    </script>
 
     <!-- Features -->
     <section class="features">

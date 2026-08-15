@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JourDo — Journal your day and the doing of it.</title>
+    <meta name="description" content="A native journal and activity tracker for iPhone, iPad, and Mac. Frame the day, log what you actually did, time it, and write it down — all in one place. No account, synced through your own iCloud.">
+    <link rel="canonical" href="https://anderson-santos.dev/app/JourDo/">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anderson Santos">
+    <meta property="og:title" content="JourDo — Journal your day and the doing of it.">
+    <meta property="og:description" content="A native journal and activity tracker for iPhone, iPad, and Mac. Frame the day, log what you actually did, time it, and write it down — all in one place.">
+    <meta property="og:url" content="https://anderson-santos.dev/app/JourDo/">
+    <meta property="og:image" content="https://anderson-santos.dev/app/JourDo/assets/icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JourDo — Journal your day and the doing of it.">
+    <meta name="twitter:description" content="A native journal and activity tracker for iPhone, iPad, and Mac. No account, synced through your own iCloud.">
+    <meta name="twitter:image" content="https://anderson-santos.dev/app/JourDo/assets/icon.png">
+
+    <link rel="icon" type="image/png" href="assets/icon.png">
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "JourDo",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, iPadOS, macOS",
+        "description": "JourDo is a native journal and activity tracker for iPhone, iPad, and Mac. A day is framed by its type, filled with the activities you log and time, and written down in a single note. Your data stays on your devices and syncs through your own iCloud. No account.",
+        "url": "https://anderson-santos.dev/app/JourDo/",
+        "image": "https://anderson-santos.dev/app/JourDo/assets/icon.png",
+        "author": {
+            "@type": "Person",
+            "name": "Anderson Santos",
+            "url": "https://anderson-santos.dev/"
+        }
+    }
+    </script>
+    <style>
+        :root {
+            --sun: #FDFF7E;
+            --sun-soft: #FEFFC2;
+            --amber: #FF8D28;
+            --amber-deep: #C2570A;
+            --amber-dark: #9C4300;
+            --cream: #FFF6DC;
+            --warm-white: #FFFCF5;
+            --text: #2A1D0E;
+            --text-muted: #6B5535;
+            --text-light: #A38B63;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+            background: var(--warm-white);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 540px;
+            background: linear-gradient(180deg, var(--sun-soft) 0%, var(--cream) 45%, var(--warm-white) 100%);
+            z-index: -1;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 44px;
+            filter: drop-shadow(0 8px 24px rgba(194, 87, 10, 0.22));
+        }
+
+        /* Floating day chips */
+        .float-chip {
+            position: absolute;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: white;
+            color: var(--text-muted);
+            padding: 0.28rem 0.6rem;
+            border-radius: 100px;
+            box-shadow: 0 3px 12px rgba(42, 29, 14, 0.10);
+            white-space: nowrap;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .float-chip:nth-child(2) { top: -10px; left: -128px; animation-delay: 0s; }
+        .float-chip:nth-child(3) { top: 40px;  right: -150px; animation-delay: 2s; }
+        .float-chip:nth-child(4) { bottom: 4px; left: -140px; animation-delay: 4s; }
+        .float-chip:nth-child(5) { bottom: 48px; right: -104px; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
+
+        .app-name {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+
+        .tagline {
+            font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.5;
+            margin-top: 0.6rem;
+        }
+
+        /* --- Pills --- */
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 2rem;
+        }
+
+        .pill {
+            background: white;
+            border: 1px solid rgba(194, 87, 10, 0.20);
+            color: var(--amber-deep);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            letter-spacing: 0.01em;
+        }
+
+        /* --- CTA --- */
+        .cta-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2.4rem;
+            gap: 0.8rem;
+        }
+
+        .cta-coming-soon {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            border: 1.5px solid rgba(194, 87, 10, 0.22);
+            cursor: default;
+        }
+
+        .cta-sub {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .cta-sub a {
+            color: var(--amber-deep);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .cta-sub a:hover { text-decoration: underline; }
+
+        /* --- Description --- */
+        .description {
+            max-width: 580px;
+            margin: 3.5rem auto 0;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .description p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        /* --- Two halves --- */
+        .halves {
+            max-width: 760px;
+            margin: 3.5rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .halves h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .half-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .half {
+            background: white;
+            border: 1px solid rgba(42, 29, 14, 0.06);
+            border-radius: 18px;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(42, 29, 14, 0.04), 0 8px 28px rgba(194, 87, 10, 0.05);
+        }
+
+        .half .label {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--amber-deep);
+            background: var(--cream);
+            padding: 0.22rem 0.6rem;
+            border-radius: 100px;
+            margin-bottom: 0.85rem;
+        }
+
+        .half h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+        }
+
+        .half p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- How it works --- */
+        .steps {
+            max-width: 760px;
+            margin: 3.5rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .steps h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .step {
+            background: white;
+            border: 1px solid rgba(42, 29, 14, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(42, 29, 14, 0.04), 0 8px 28px rgba(194, 87, 10, 0.04);
+        }
+
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, var(--sun) 0%, var(--amber) 100%);
+            color: var(--amber-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .step h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+
+        .step p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* --- Features --- */
+        .features {
+            max-width: 720px;
+            margin: 4rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .feature .mark {
+            display: block;
+            width: 34px;
+            height: 4px;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--sun) 0%, var(--amber) 100%);
+            margin: 0 auto 0.9rem;
+        }
+
+        .feature h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+
+        .feature p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* --- Privacy banner --- */
+        .privacy-banner {
+            max-width: 640px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+        }
+
+        .privacy-card {
+            background: linear-gradient(160deg, var(--sun) 0%, var(--amber) 85%);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--text);
+            box-shadow: 0 8px 32px rgba(194, 87, 10, 0.20);
+        }
+
+        .privacy-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .privacy-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(42, 29, 14, 0.82);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* --- Footnotes --- */
+        .footnotes {
+            max-width: 560px;
+            margin: 2.5rem auto 0;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footnotes p {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 0.3rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 3rem;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            border-top: 1px solid rgba(42, 29, 14, 0.06);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--amber-deep);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 600px) {
+            .hero { padding: 3rem 1.5rem 2rem; }
+            .logo-wrapper { width: 160px; height: 160px; }
+            .float-chip { display: none; }
+            .pills { gap: 0.4rem; }
+            .pill { font-size: 0.75rem; padding: 0.35rem 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="logo-wrapper">
+            <img src="assets/icon.png" alt="JourDo app icon — a music note, a ball, and a bike wheel on a sunrise">
+            <span class="float-chip">Morning run</span>
+            <span class="float-chip">Practice · 40 min</span>
+            <span class="float-chip">How today went</span>
+            <span class="float-chip">Day off</span>
+        </div>
+
+        <h1 class="app-name">JourDo</h1>
+        <p class="tagline">The journal and the doing, in one place.<br>A day, written down as you live it.</p>
+
+        <div class="pills">
+            <span class="pill">iPhone · iPad · Mac</span>
+            <span class="pill">iCloud sync</span>
+            <span class="pill">No account</span>
+            <span class="pill">iOS 18+ · macOS 15+</span>
+        </div>
+
+        <div class="cta-section">
+            <span class="cta-coming-soon" aria-label="Coming soon to the App Store">
+                Coming to the App Store
+            </span>
+            <span class="cta-sub">In development. <a href="support/">Questions or ideas?</a></span>
+        </div>
+    </section>
+
+    <!-- Description -->
+    <section class="description">
+        <p>
+            Most days are two records kept apart: a to-do list of what you meant to do, and a
+            journal of how it felt. JourDo keeps one. Frame the day, add the activities that
+            belong to it, log and time them as you go — and write the note that turns the list
+            into a day you'll recognise later.
+        </p>
+    </section>
+
+    <!-- Two halves -->
+    <section class="halves">
+        <h2>Two halves of the same day</h2>
+        <div class="half-grid">
+            <div class="half">
+                <span class="label">Jour</span>
+                <h3>The journal</h3>
+                <p>
+                    One free-form note per day, with the photos you took. No blank page to
+                    face: what you actually did is sitting right there next to it.
+                </p>
+            </div>
+            <div class="half">
+                <span class="label">Do</span>
+                <h3>The doing</h3>
+                <p>
+                    Activities picked from a catalog you can extend, sessions with goals and
+                    what you really managed, and a timer that keeps counting wherever you go.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps">
+        <h2>How a day works</h2>
+        <div class="step-grid">
+            <div class="step">
+                <span class="num">1</span>
+                <h3>Frame it</h3>
+                <p>Workday, day off, sick day, or away — the day type shapes what's suggested.</p>
+            </div>
+            <div class="step">
+                <span class="num">2</span>
+                <h3>Fill it</h3>
+                <p>Add activities from the catalog, or ones you made yourself.</p>
+            </div>
+            <div class="step">
+                <span class="num">3</span>
+                <h3>Log it</h3>
+                <p>Tick off sessions, record distance or duration, start a timer.</p>
+            </div>
+            <div class="step">
+                <span class="num">4</span>
+                <h3>Write it</h3>
+                <p>Add the day's note and photos while the day is still fresh.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>What's inside</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Day types</h3>
+                <p>Every day is framed as committed, free, sick, or away — with your own labels on top.</p>
+            </div>
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Activity catalog</h3>
+                <p>A built-in library across eight life areas, plus your own activities and categories.</p>
+            </div>
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Sessions &amp; goals</h3>
+                <p>Name what you're doing, set a target, record what you actually did.</p>
+            </div>
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Time tracking</h3>
+                <p>Start a timer and leave — it lives on the Lock Screen and Dynamic Island, and can't drift.¹</p>
+            </div>
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Note &amp; photos</h3>
+                <p>One note per day with the pictures you choose, next to what the day was made of.</p>
+            </div>
+            <div class="feature">
+                <span class="mark" aria-hidden="true"></span>
+                <h3>Workouts from Health</h3>
+                <p>Pull in a ride or a row you already tracked instead of typing it twice.²</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy banner -->
+    <section class="privacy-banner">
+        <div class="privacy-card">
+            <h2>Yours, on your devices</h2>
+            <p>
+                No account and no sign-up. Your days live on your iPhone, iPad, and Mac, and
+                sync through your own private iCloud — never through a server of mine.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footnotes -->
+    <section class="footnotes">
+        <p>¹ Live Activities on the Lock Screen and Dynamic Island are iPhone-only. The timer itself works everywhere.</p>
+        <p>² Workout import reads from Apple Health on iPhone. Nothing is ever written back to Health.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="/app">&larr; All Apps</a> |
+        <a href="support/">Support</a> &middot;
+        <a href="privacy/">Privacy Policy</a> &middot; Made by <a href="/">Anderson Santos</a>
+    </footer>
+
+</body>
+</html>

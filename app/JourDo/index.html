@@ -32,6 +32,7 @@
         "description": "JourDo is a native journal and activity tracker for iPhone, iPad, and Mac. A day is framed by its type, filled with the activities you log and time, and written down in a single note. Your data stays on your devices and syncs through your own iCloud. No account.",
         "url": "https://anderson-santos.dev/app/JourDo/",
         "image": "https://anderson-santos.dev/app/JourDo/assets/icon.png",
+        "installUrl": "https://apps.apple.com/us/app/jourdo/id6794594394",
         "author": {
             "@type": "Person",
             "name": "Anderson Santos",
@@ -169,19 +170,27 @@
             gap: 0.8rem;
         }
 
-        .cta-coming-soon {
+        .cta-store {
             display: inline-flex;
             align-items: center;
-            background: white;
-            color: var(--text-muted);
+            gap: 0.6rem;
+            background: var(--text);
+            color: var(--warm-white);
             font-size: 1rem;
             font-weight: 600;
             padding: 0.85rem 2rem;
             border-radius: 12px;
             text-decoration: none;
-            border: 1.5px solid rgba(194, 87, 10, 0.22);
-            cursor: default;
+            box-shadow: 0 4px 16px rgba(42, 29, 14, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
+
+        .cta-store:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(42, 29, 14, 0.24);
+        }
+
+        .cta-store svg { width: 20px; height: 20px; flex-shrink: 0; }
 
         .cta-sub {
             font-size: 0.85rem;
@@ -466,22 +475,77 @@
         </div>
 
         <div class="cta-section">
-            <span class="cta-coming-soon" aria-label="Coming soon to the App Store">
-                Coming to the App Store
-            </span>
-            <span class="cta-sub">In development. <a href="support/">Questions or ideas?</a></span>
+            <a class="cta-store" href="https://apps.apple.com/us/app/jourdo/id6794594394" aria-label="Download JourDo on the App Store">
+                <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                Download on the App Store
+            </a>
+            <span class="cta-sub">For iPhone, iPad, and Mac. <a href="support/">Questions or ideas?</a></span>
         </div>
     </section>
 
     <!-- Description -->
     <section class="description">
         <p>
-            Most days are two records kept apart: a to-do list of what you meant to do, and a
-            journal of how it felt. JourDo keeps one. Frame the day, add the activities that
-            belong to it, log and time them as you go — and write the note that turns the list
-            into a day you'll recognise later.
+            Track your daily activities and keep them in your journal, all in one app.
+            JourDo is a planner and journal, with flexible tools to make your routine
+            easy and pleasant.
         </p>
     </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots">
+        <h2>See it in action</h2>
+        <p class="subtitle">Beautifully native on Mac, iPhone, and iPad.</p>
+
+        <!-- Mac gallery (default) -->
+        <div class="screenshot-gallery" id="gallery-mac">
+            <div class="gallery-hero">
+                <img src="assets/screenshots/mac-1.png" alt="JourDo on Mac — memorable habits" loading="lazy">
+            </div>
+            <div class="gallery-scroll">
+                <img src="assets/screenshots/mac-2.png" alt="JourDo on Mac — plan your day and keep memories" loading="lazy">
+                <img src="assets/screenshots/mac-3.png" alt="JourDo on Mac — create your own routine and todos" loading="lazy">
+                <img src="assets/screenshots/mac-4.png" alt="JourDo on Mac — tools for a day to shine" loading="lazy">
+            </div>
+        </div>
+
+        <!-- iOS gallery (shown on iPhone/iPad) -->
+        <div class="screenshot-gallery" id="gallery-ios" hidden>
+            <div class="gallery-scroll gallery-scroll--ios">
+                <img src="assets/screenshots/ios-1.png" alt="JourDo on iPhone — memorable habits" loading="lazy">
+                <img src="assets/screenshots/ios-2.png" alt="JourDo on iPhone — plan your day and keep memories" loading="lazy">
+                <img src="assets/screenshots/ios-3.png" alt="JourDo on iPhone — create your own routine and todos" loading="lazy">
+                <img src="assets/screenshots/ios-4.png" alt="JourDo on iPhone — tools for a day to shine" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .screenshots { max-width: 960px; margin: 4rem auto 0; padding: 0 2rem; }
+        .screenshots h2 { text-align: center; font-size: 1.5rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+        .screenshots .subtitle { text-align: center; font-size: 0.95rem; color: var(--text-light); margin-bottom: 2rem; }
+        .screenshot-gallery { max-width: 960px; margin: 0 auto; }
+        .gallery-hero { margin-bottom: 2rem; }
+        .gallery-hero img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(42, 29, 14, 0.14); }
+        .gallery-scroll { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+        .gallery-scroll img { height: 400px; border-radius: 16px; scroll-snap-align: start; box-shadow: 0 10px 20px rgba(42, 29, 14, 0.10); }
+        .gallery-scroll--ios { justify-content: flex-start; }
+        @media (max-width: 600px) { .gallery-scroll img { height: 360px; } }
+    </style>
+
+    <script>
+        // Show iOS screenshots to iPhone/iPad visitors; Mac is the default.
+        (function () {
+            var ua = navigator.userAgent || "";
+            var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+                // iPadOS 13+ reports as Mac, so detect touch-capable "Mac"
+                (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+            if (isIOS) {
+                document.getElementById("gallery-mac").hidden = true;
+                document.getElementById("gallery-ios").hidden = false;
+            }
+        })();
+    </script>
 
     <!-- Two halves -->
     <section class="halves">
